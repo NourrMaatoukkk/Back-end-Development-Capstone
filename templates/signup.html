@@ -1,17 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-
-    <div class="container col-md-6">
+<div class="container col-md-6 mt-5">
     <h1>Sign Up</h1>
     <form method="post">
-          {% csrf_token %}
+        {% csrf_token %}
         {{ form.as_p }}
-      <input type="submit" class="btn btn-primary mt-3"></input>
-        {% if message %}
-            <span>{{ message }}</span>
-        {% endif %}
+        <button type="submit" class="btn btn-primary mt-3">Sign Up</button>
     </form>
-    </div>
 
-
+    {% if message %}
+        <div class="alert alert-danger mt-3">{{ message }}</div>
+    {% endif %}
+</div>
 {% endblock %}
